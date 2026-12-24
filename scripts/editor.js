@@ -1,6 +1,6 @@
 /**
  * Editor visual: a página aparece como será publicada, e tudo é feito sobre ela.
- * As mudanças ficam numa cópia local até salvar.
+ * As mudanças ficam numa cópia local, gravada sozinha seis segundos depois de mudar.
  */
 import { MODULE_ID, L, el, icone, botao, seletor } from "./modulo.js";
 import {
@@ -17,6 +17,7 @@ const { ApplicationV2, DialogV2 } = foundry.applications.api;
 const ALCAS = ["n", "ne", "e", "se", "s", "sw", "w", "nw"];
 const SIMPLES = ["nome", "lema", "edicao", "data", "preco"];
 const HISTORICO = 80;
+const ESPERA_SALVAR = 6000;
 
 let prancheta = [];
 
@@ -56,6 +57,11 @@ export class Editor extends ApplicationV2 {
 
 	#edicao = null; // { id, campo, no, trecho }
 	#salvando = false;
+	#gravado = null; // último conteúdo gravado daqui, em JSON
+	#fila = Promise.resolve(); // uma gravação de cada vez
+	#relogio = null;
+	#fechando = false;
+	#conflito = false; // outra pessoa gravou por cima: só salva se o usuário mandar
 	#ultimaChave = null;
 	#ultimaHora = 0;
 	#pendentes = new Map();
@@ -125,7 +131,13 @@ export class Editor extends ApplicationV2 {
 
 	async close(opcoes = {}) {
 		this.terminarEdicao();
+		if (!opcoes.forcar) {
+			await this.#fila;
+			// o texto que acabou de fechar pode já ter sido gravado
+			if (this.sujo && this.#retrato() === this.#gravado) this.sujo = false;
+		}
 		if (this.sujo && !opcoes.forcar) {
+			this.#fechando = true;
 			const r = await DialogV2.wait({
 				window: { title: this.title },
 				classes: ["ee-dialogo"],
@@ -136,7 +148,7 @@ export class Editor extends ApplicationV2 {
 					{ action: "voltar", label: L("Cancelar"), icon: "fa-solid fa-xmark" }
 				],
 				rejectClose: false
-			});
+			}).finally(() => (this.#fechando = false));
 			if (r === "salvar") {
 				if (!(await this.salvar())) return this;
 			} else if (r !== "descartar") return this;
@@ -146,6 +158,7 @@ export class Editor extends ApplicationV2 {
 
 	_onClose(opcoes) {
 		super._onClose(opcoes);
+		clearTimeout(this.#relogio);
 		document.removeEventListener("selectionchange", this.#aoSelecionar);
 		this.#observador?.disconnect();
 		Editor.abertos.delete(this.documento.uuid);
@@ -155,8 +168,11 @@ export class Editor extends ApplicationV2 {
 	aoAtualizar(mudancas) {
 		if (!mudancas.flags?.[MODULE_ID]) return;
 		if (mudancas.flags[MODULE_ID].jornal && !this.#salvando) {
-			if (this.sujo || this.#edicao) ui.notifications.warn(L("Editor.MudouFora", { nome: this.documento.name }));
-			else {
+			if (this.sujo || this.#edicao) {
+				this.#conflito = true;
+				ui.notifications.warn(L("Editor.MudouFora", { nome: this.documento.name }));
+			} else {
+				this.#conflito = false;
 				this.jornal = lerJornal(this.documento);
 				this.indice = Math.min(this.indice, this.jornal.paginas.length - 1);
 				this.redesenhar();
@@ -165,14 +181,49 @@ export class Editor extends ApplicationV2 {
 		this.#desenharTopo();
 	}
 
-	async salvar() {
+	salvar() {
 		this.terminarEdicao();
+		this.#conflito = false;
+		return this.#gravar();
+	}
+
+	/** Marca a gravação automática. Conta da primeira mudança, para nunca perder mais que esse tempo. */
+	#agendarGravacao(espera = ESPERA_SALVAR) {
+		if (this.#relogio) return;
+		this.#relogio = setTimeout(() => {
+			this.#relogio = null;
+			if (!this.rendered || !this.sujo || this.#conflito) return;
+			// no meio de um arrasto, ou com a pergunta de fechar aberta, espera mais um pouco
+			if (this.#arrasto || this.#fechando) return this.#agendarGravacao(500);
+			this.#gravar();
+		}, espera);
+	}
+
+	/** Conteúdo atual em JSON, com o texto que ainda está sendo digitado. */
+	#retrato() {
+		const ed = this.#edicao;
+		if (!ed || ed.no.innerHTML === ed.antes) return JSON.stringify(this.jornal);
+		const j = copiar(this.jornal);
+		const alvo = SIMPLES.includes(ed.campo) ? j : j.paginas[this.indice].elementos.find((e) => e.id === ed.id);
+		if (alvo) alvo[ed.campo] = this.#valorEditado(ed);
+		return JSON.stringify(j);
+	}
+
+	#gravar() {
+		return (this.#fila = this.#fila.then(() => this.#gravarAgora()));
+	}
+
+	async #gravarAgora() {
+		clearTimeout(this.#relogio);
+		this.#relogio = null;
 		this.#salvando = true;
-		const enviado = JSON.stringify(this.jornal);
+		const enviado = this.#retrato();
 		try {
 			await salvarJornal(this.documento, JSON.parse(enviado));
 			// algo pode ter mudado enquanto gravava
-			this.sujo = JSON.stringify(this.jornal) !== enviado;
+			this.#gravado = enviado;
+			this.sujo = this.#retrato() !== enviado;
+			if (this.sujo) this.#agendarGravacao();
 			return true;
 		} catch (erro) {
 			console.error(`${MODULE_ID} | salvar`, erro);
@@ -201,6 +252,7 @@ export class Editor extends ApplicationV2 {
 	}
 
 	#sujar() {
+		this.#agendarGravacao();
 		if (this.sujo && !this.#q(".ee-topo [data-desfazer]:disabled")) return;
 		this.sujo = true;
 		this.#desenharTopo();
@@ -214,6 +266,7 @@ export class Editor extends ApplicationV2 {
 		this.indice = Math.min(this.indice, this.jornal.paginas.length - 1);
 		this.#ultimaChave = null;
 		this.sujo = true;
+		this.#agendarGravacao();
 		this.redesenhar();
 	}
 	desfazer() {
@@ -290,7 +343,7 @@ export class Editor extends ApplicationV2 {
 		const estado = lerEstado(this.documento);
 		this.#q(".ee-topo").replaceChildren(
 			botao({ icone: "fa-floppy-disk", texto: L("Salvar"), classe: this.sujo ? "principal" : "", dica: "Ctrl+S", acao: () => this.salvar() }),
-			el("span", { class: "ee-suave" }, this.sujo ? L("Editor.PorSalvar") : L("Editor.Salvo")),
+			el("span", { class: "ee-suave" }, L(this.#conflito ? "Editor.Pausado" : this.sujo ? "Editor.PorSalvar" : "Editor.Salvo")),
 			botao({ icone: "fa-rotate-left", dica: L("Editor.Desfazer"), "data-desfazer": true, disabled: !this.desfeitos.length, acao: () => this.desfazer() }),
 			botao({ icone: "fa-rotate-right", dica: L("Editor.Refazer"), disabled: !this.refeitos.length, acao: () => this.refazer() }),
 			el("span", { class: "ee-espaco" }),
@@ -648,7 +701,7 @@ export class Editor extends ApplicationV2 {
 		const e = this.elemento(ed.id);
 		if (e && ed.no.innerHTML !== ed.antes) {
 			const simples = SIMPLES.includes(ed.campo);
-			const valor = simples ? ed.no.textContent.trim() : ed.no.textContent.trim() ? limparHtml(ed.no.innerHTML) : "";
+			const valor = this.#valorEditado(ed);
 			this.registrar();
 			if (simples) this.jornal[ed.campo] = valor;
 			else e[ed.campo] = valor;
@@ -657,6 +710,11 @@ export class Editor extends ApplicationV2 {
 		} else if (e) this.#redesenharElemento(ed.id);
 		this.#desenharSelecao();
 		this.#desenharFormatacao();
+	}
+
+	#valorEditado({ campo, no }) {
+		const texto = no.textContent.trim();
+		return SIMPLES.includes(campo) || !texto ? texto : limparHtml(no.innerHTML);
 	}
 
 	#guardarTrecho() {

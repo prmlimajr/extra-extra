@@ -6,7 +6,7 @@ Módulo do Foundry VTT (v13/v14) para o mestre criar jornais do mundo do jogo: n
 
 1. No diretório de **Diários**, clique em **Banca de jornais** e depois em **Novo jornal**.
 2. Escolha nome, lema, tema, formato e a primeira página. O editor abre com um modelo pronto para alterar.
-3. Edite sobre a própria página e salve com **Ctrl+S**.
+3. Edite sobre a própria página. As mudanças são salvas sozinhas seis segundos depois de feitas; **Ctrl+S** salva na hora. Num jornal já publicado, os jogadores veem cada salvamento.
 4. Clique em **Publicar**. Antes disso, só o mestre vê o jornal.
 
 Cada edição é um diário comum: dá para organizar em pastas, exportar, pôr em compêndio e citar com `@UUID`. Na banca, **Nova edição a partir desta** copia o jornal e soma um ao número.

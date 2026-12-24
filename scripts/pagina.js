@@ -49,6 +49,25 @@ function desenharTexto(no, e) {
 	no.append(corpo);
 }
 
+/**
+ * O object-fit "cover" descarta o que passa do quadro. Aqui a imagem ganha o tamanho que teria
+ * cobrindo o quadro, mas inteira, para que a escala menor que 1 revele o resto dela.
+ */
+function soltarDoQuadro(quadro, img, e) {
+	if (!img.naturalWidth || !img.naturalHeight) return;
+	const razao = img.naturalWidth / img.naturalHeight;
+	const w = `max(100cqw, ${100 * razao}cqh)`;
+	const h = `max(100cqh, ${100 / razao}cqw)`;
+	quadro.style.containerType = "size";
+	Object.assign(img.style, {
+		position: "relative",
+		width: w,
+		height: h,
+		left: `calc((100cqw - ${w}) * ${e.px / 100})`,
+		top: `calc((100cqh - ${h}) * ${e.py / 100})`
+	});
+}
+
 function desenharImagem(no, e, editor) {
 	const quadro = el("div", { class: "ee-quadro" });
 	vestir(quadro, e);
@@ -67,6 +86,8 @@ function desenharImagem(no, e, editor) {
 			transform: `scale(${e.zoom * (e.espelhar ? -1 : 1)}, ${e.zoom})`,
 			filter: filtroCss(e)
 		});
+		// reduzida no modo "cover", a imagem tem de mostrar as partes que estavam cortadas
+		if (e.zoom < 1 && img.style.objectFit === "cover") img.addEventListener("load", () => soltarDoQuadro(quadro, img, e));
 		if (ARTISTICOS.includes(e.filtro)) {
 			img.classList.add("ee-carregando");
 			imagemFiltrada(e)

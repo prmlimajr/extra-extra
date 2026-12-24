@@ -274,7 +274,7 @@ function painelImagem(editor, sel, { muda, faixa, marca, escolha }) {
 			escolha("ajuste", ["cover", "contain", "fill"].map((a) => [a, L(`Ajuste.${a}`)])),
 			faixa("px", 0, 100),
 			faixa("py", 0, 100),
-			faixa("zoom", 1, 5, 0.05),
+			faixa("zoom", 0.1, 5, 0.05),
 			escolha("recorte", [["", L("Nenhum")], ...FORMAS.filter((f) => !["retangulo", "linha"].includes(f)).map((f) => [f, L(`Forma.${f}`)])]),
 			marca("espelhar"),
 			marca("fundir")
