@@ -1,0 +1,342 @@
+{
+  "EXTRAEXTRA": {
+    "Ficha": "Newspaper (Extra! Extra!)",
+    "SemNome": "Untitled newspaper",
+    "NaoEhJornal": "This journal entry does not contain a newspaper.",
+    "Cancelar": "Cancel",
+    "Aplicar": "Apply",
+    "Salvar": "Save",
+    "Editar": "Edit",
+    "Ler": "Read",
+    "Excluir": "Delete",
+    "Duplicar": "Duplicate",
+    "Nenhum": "None",
+    "Banca": {
+      "Titulo": "Newsstand",
+      "Sobretitulo": "Newsstand",
+      "Novo": "New newspaper",
+      "NovaEdicao": "New issue from this one",
+      "Vazia": "No newspapers published yet.",
+      "VaziaMestre": "No newspapers yet. Create the first one with “New newspaper”.",
+      "Confirmar": "Delete “{nome}”? This cannot be undone."
+    },
+    "Novo": {
+      "Titulo": "New newspaper",
+      "Criar": "Create and edit",
+      "Edicao": "No. 1",
+      "Modelo": "First page"
+    },
+    "Jornal": {
+      "nome": "Newspaper name",
+      "lema": "Motto",
+      "edicao": "Issue",
+      "data": "Date",
+      "preco": "Price",
+      "tema": "Theme",
+      "formato": "Size"
+    },
+    "Tema": {
+      "classico": "Classic",
+      "pergaminho": "Parchment",
+      "tabloide": "Tabloid",
+      "faroeste": "Wild West",
+      "noir": "Noir",
+      "arcano": "Arcane",
+      "futurista": "Futuristic"
+    },
+    "Formato": {
+      "jornal": "Broadsheet",
+      "tabloide": "Tabloid",
+      "panfleto": "Pamphlet",
+      "paisagem": "Landscape"
+    },
+    "Modelos": {
+      "primeira": "Front page",
+      "noticias": "News",
+      "classificados": "Classifieds",
+      "procurado": "Wanted",
+      "branco": "Blank"
+    },
+    "Modelo": {
+      "manchete": "<h1>A headline nobody will ignore</h1><h4>The subheading tells what the headline left hanging</h4>",
+      "lateral": "<h3>Also in this issue</h3><p>Sum up a second story, a tavern rumor or the weather forecast.</p><hr><p><i>Read more on the inside pages.</i></p>",
+      "noticia": "<h1>Story title</h1><h4>By reporter name</h4>",
+      "materia": "<h2>Another story</h2><h4>By reporter name</h4><p>Double-click to write. Tell who, what, when, where and why, and leave a loose end for the adventurers.</p><p>Witnesses swear they saw it all. Nobody would give a name.</p>",
+      "corpo": "<p>Double-click to write. This is sample text that shows how the column will look when the paper hits the streets.</p>",
+      "corpo2": "<p>Drag the divider between columns to change their widths. The neighboring column adjusts itself.</p>",
+      "corpo3": "<p>Select a column and use the panel on the right to add, remove or even out columns.</p>",
+      "legenda": "Image caption",
+      "secao": "<h2>Section name</h2>",
+      "citacao": "<p><i>“A strong line from someone who was there.”</i></p>",
+      "anuncio": "<h2>Your ad here</h2><p>Potions, mounts and discreet services. Ask at the counter.</p>",
+      "classificados": "<h1>Classifieds</h1>",
+      "classificado1": "<h3>For sale</h3><p>Longsword, one owner, barely stained.</p>",
+      "classificado2": "<h3>Help wanted</h3><p>Brave party for basement work. Good pay.</p>",
+      "classificado3": "<h3>Lost</h3><p>Black cat, answers to Sir. Do not look him in the eye.</p>",
+      "procurado": "<h1>Wanted</h1>",
+      "vivoOuMorto": "<p>Dead or alive</p>",
+      "nomeProcurado": "<h2>Name of the outlaw</h2>",
+      "crimes": "<p>Describe the crimes and the last known whereabouts.</p>",
+      "recompensa": "<h2>Reward: 1,000</h2>"
+    },
+    "Estado": {
+      "Publicado": "Published",
+      "Rascunho": "Draft",
+      "Programado": "Due {quando}"
+    },
+    "Publicar": {
+      "Botao": "Publish",
+      "Titulo": "Publish {nome}",
+      "Agora": "Publish now",
+      "Chat": "Announce in chat",
+      "Abrir": "Open the newspaper on the players’ screens",
+      "Recolher": "Withdraw",
+      "Mostrar": "Show to players",
+      "Saiu": "{nome} has been published.",
+      "Programado": "Publication scheduled for {quando}."
+    },
+    "Agenda": {
+      "Elemento": "When it appears",
+      "Sempre": "Always visible",
+      "Mundo": "In game time, from now:",
+      "Real": "At a real date and time:",
+      "Dias": "days",
+      "Horas": "hours",
+      "Minutos": "minutes",
+      "HoraAtual": "Current world time: {hora}",
+      "Invalida": "Choose a valid date and time."
+    },
+    "Chat": {
+      "Grito": "Extra! Extra!",
+      "Ler": "Read the newspaper"
+    },
+    "Leitor": {
+      "Anterior": "Previous page",
+      "Proxima": "Next page",
+      "Secoes": "Sections"
+    },
+    "Zoom": {
+      "Menos": "Zoom out",
+      "Mais": "Zoom in",
+      "Largura": "Fit to width"
+    },
+    "Editor": {
+      "Titulo": "Edit {nome}",
+      "PorSalvar": "Unsaved changes",
+      "Salvo": "All changes saved",
+      "NaoSalvo": "The newspaper has unsaved changes.",
+      "Descartar": "Discard changes",
+      "FalhaAoSalvar": "The newspaper could not be saved. Your changes are still in the editor.",
+      "MudouFora": "{nome} was changed by someone else. If you save, your version replaces theirs.",
+      "Desfazer": "Undo (Ctrl+Z)",
+      "Refazer": "Redo (Ctrl+Shift+Z)",
+      "Ima": "Snap to margins and other elements (hold Alt to suspend)",
+      "Previa": "Preview",
+      "EmPrevia": "Preview: this is how players see the page right now.",
+      "DicaTexto": "Click an element to select it. Double-click text to write."
+    },
+    "Ferramenta": {
+      "selecionar": "Select",
+      "texto": "Text",
+      "colunas": "Columns",
+      "nColunas": "{n} columns",
+      "imagem": "Image",
+      "formas": "Shapes",
+      "cabecalho": "Masthead",
+      "manchete": "Headline",
+      "noticia": "Story",
+      "secao": "Section",
+      "citacao": "Quote",
+      "anuncio": "Ad"
+    },
+    "Tipo": {
+      "texto": "Text",
+      "imagem": "Image",
+      "forma": "Shape",
+      "cabecalho": "Masthead"
+    },
+    "Painel": {
+      "Jornal": "Newspaper",
+      "Aparencia": "Appearance",
+      "Pagina": "Page",
+      "Dica": "Select an element on the page to see its options. Pick a tool on the left and drag on the page to create a new one.",
+      "Varios": "{n} elements",
+      "Texto": "Text layout",
+      "Colunas": "Page columns",
+      "Imagem": "Framing",
+      "Filtros": "Filters",
+      "Forma": "Drawing",
+      "Cabecalho": "Content",
+      "Caixa": "Box and border",
+      "Posicao": "Position",
+      "Comportamento": "Link and timing"
+    },
+    "Campo": {
+      "FonteDoTema": "Theme font",
+      "CorPadrao": "Reset to default color",
+      "papel": "Paper",
+      "tinta": "Ink",
+      "destaque": "Accent",
+      "textura": "Texture",
+      "secao": "Section",
+      "secaoExemplo": "E.g. Sports",
+      "bloqueado": "Lock",
+      "x": "X",
+      "y": "Y",
+      "w": "Width",
+      "h": "Height",
+      "rot": "Rotation",
+      "opacidade": "Opacity",
+      "sombra": "Shadow",
+      "link": "Link",
+      "agenda": "Appears",
+      "fundo": "Fill",
+      "bordaCor": "Border color",
+      "bordaLargura": "Border",
+      "bordaEstilo": "Style",
+      "raio": "Corners",
+      "recuo": "Padding",
+      "entrelinha": "Line height",
+      "vertical": "Vertical",
+      "colunas": "Text columns",
+      "vao": "Gap",
+      "fio": "Rule between",
+      "capitular": "Drop cap",
+      "ajuste": "Fit",
+      "px": "Horizontal focus",
+      "py": "Vertical focus",
+      "zoom": "Zoom",
+      "recorte": "Crop shape",
+      "espelhar": "Flip",
+      "fundir": "Blend into paper",
+      "intensidade": "Intensity",
+      "brilho": "Brightness",
+      "contraste": "Contrast",
+      "saturacao": "Saturation",
+      "inverter": "Negative",
+      "forma": "Shape",
+      "tracoCor": "Stroke color",
+      "traco": "Thickness",
+      "tracoEstilo": "Stroke",
+      "mostrarLema": "Show motto",
+      "mostrarFaixa": "Issue and date"
+    },
+    "Traco": {
+      "solid": "Solid",
+      "double": "Double",
+      "dashed": "Dashed",
+      "dotted": "Dotted"
+    },
+    "Lado": {
+      "Topo": "Top",
+      "Direita": "Right",
+      "Base": "Bottom",
+      "Esquerda": "Left"
+    },
+    "Alinhar": {
+      "esquerda": "Align left",
+      "centro": "Center horizontally",
+      "direita": "Align right",
+      "topo": "Align top",
+      "meio": "Center vertically",
+      "base": "Align bottom"
+    },
+    "Ordem": {
+      "Frente": "Bring to front",
+      "Subir": "Move up one layer",
+      "Descer": "Move down one layer",
+      "Fundo": "Send to back"
+    },
+    "Texto": {
+      "AjustarAltura": "Fit height to text"
+    },
+    "Colunas": {
+      "Dica": "Set of {n} columns. Drag the divider between them: one grows as the other shrinks.",
+      "Divisa": "Drag to change widths",
+      "Juntar": "Join as columns",
+      "Adicionar": "Column",
+      "Remover": "Remove column",
+      "Igualar": "Even out",
+      "Separar": "Ungroup"
+    },
+    "Imagem": {
+      "Escolher": "Double-click to choose",
+      "Trocar": "Choose image",
+      "Legenda": "Write a caption",
+      "Original": "Restore original",
+      "SemFiltro": "This image’s site does not allow artistic filters. Copy the image into Foundry.",
+      "FalhaEnvio": "The image could not be uploaded."
+    },
+    "Ajuste": {
+      "cover": "Fill (crops)",
+      "contain": "Show whole",
+      "fill": "Stretch"
+    },
+    "Filtro": {
+      "nenhum": "Original",
+      "cinza": "Grayscale",
+      "pb": "Black and white",
+      "sepia": "Sepia",
+      "lapis": "Pencil",
+      "nanquim": "Ink",
+      "gravura": "Engraving",
+      "reticula": "Halftone",
+      "pintura": "Painting",
+      "poster": "Poster"
+    },
+    "Forma": {
+      "retangulo": "Rectangle",
+      "elipse": "Ellipse",
+      "triangulo": "Triangle",
+      "losango": "Diamond",
+      "hexagono": "Hexagon",
+      "estrela": "Star",
+      "explosao": "Burst",
+      "seta": "Arrow",
+      "linha": "Line"
+    },
+    "Formatacao": {
+      "Estilo": "Style",
+      "p": "Paragraph",
+      "h1": "Headline",
+      "h2": "Title",
+      "h3": "Subhead",
+      "h4": "Standfirst",
+      "blockquote": "Quote",
+      "Fonte": "Font",
+      "Tamanho": "Size in pixels",
+      "Cor": "Text color",
+      "Realce": "Highlight",
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "strikeThrough": "Strikethrough",
+      "justifyLeft": "Align left",
+      "justifyCenter": "Center",
+      "justifyRight": "Align right",
+      "justifyFull": "Justify",
+      "lista": "List",
+      "listaNumerada": "Numbered list",
+      "fio": "Horizontal rule",
+      "link": "Link (Ctrl+K)",
+      "limpar": "Clear formatting"
+    },
+    "Link": {
+      "Editar": "Link",
+      "Destino": "Destination",
+      "Dica": "A website, the UUID of a Foundry document, or “page:2” to go to another page. Leave empty to remove. You can also drag actors, items, scenes and journals from the sidebar onto text or images.",
+      "Invalido": "That link destination is not valid.",
+      "NaoEncontrado": "The link destination does not exist or is not available to you.",
+      "Ligado": "Link to {nome} added."
+    },
+    "Pagina": {
+      "Numero": "Page {n}",
+      "Nova": "Page",
+      "Antes": "Move page earlier",
+      "Depois": "Move page later",
+      "Duplicar": "Duplicate page",
+      "Excluir": "Delete page",
+      "Confirmar": "Delete page {n} and everything on it?"
+    }
+  }
+}

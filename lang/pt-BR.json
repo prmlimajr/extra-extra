@@ -1,0 +1,342 @@
+{
+  "EXTRAEXTRA": {
+    "Ficha": "Jornal (Extra! Extra!)",
+    "SemNome": "Jornal sem nome",
+    "NaoEhJornal": "Este diário não guarda um jornal.",
+    "Cancelar": "Cancelar",
+    "Aplicar": "Aplicar",
+    "Salvar": "Salvar",
+    "Editar": "Editar",
+    "Ler": "Ler",
+    "Excluir": "Excluir",
+    "Duplicar": "Duplicar",
+    "Nenhum": "Nenhum",
+    "Banca": {
+      "Titulo": "Banca de jornais",
+      "Sobretitulo": "Banca de jornais",
+      "Novo": "Novo jornal",
+      "NovaEdicao": "Nova edição a partir desta",
+      "Vazia": "Nenhum jornal publicado ainda.",
+      "VaziaMestre": "Nenhum jornal ainda. Crie o primeiro em “Novo jornal”.",
+      "Confirmar": "Excluir “{nome}”? Não dá para desfazer."
+    },
+    "Novo": {
+      "Titulo": "Novo jornal",
+      "Criar": "Criar e editar",
+      "Edicao": "Nº 1",
+      "Modelo": "Primeira página"
+    },
+    "Jornal": {
+      "nome": "Nome do jornal",
+      "lema": "Lema",
+      "edicao": "Edição",
+      "data": "Data",
+      "preco": "Preço",
+      "tema": "Tema",
+      "formato": "Formato"
+    },
+    "Tema": {
+      "classico": "Clássico",
+      "pergaminho": "Pergaminho",
+      "tabloide": "Tabloide",
+      "faroeste": "Faroeste",
+      "noir": "Noir",
+      "arcano": "Arcano",
+      "futurista": "Futurista"
+    },
+    "Formato": {
+      "jornal": "Jornal",
+      "tabloide": "Tabloide",
+      "panfleto": "Panfleto",
+      "paisagem": "Paisagem"
+    },
+    "Modelos": {
+      "primeira": "Primeira página",
+      "noticias": "Notícias",
+      "classificados": "Classificados",
+      "procurado": "Procurado",
+      "branco": "Em branco"
+    },
+    "Modelo": {
+      "manchete": "<h1>Manchete que ninguém vai ignorar</h1><h4>O subtítulo conta o que a manchete deixou no ar</h4>",
+      "lateral": "<h3>Também nesta edição</h3><p>Resuma aqui uma segunda notícia, um boato da taverna ou a previsão do tempo.</p><hr><p><i>Leia mais nas páginas internas.</i></p>",
+      "noticia": "<h1>Título da notícia</h1><h4>Por nome do repórter</h4>",
+      "materia": "<h2>Outra notícia</h2><h4>Por nome do repórter</h4><p>Clique duas vezes para escrever. Conte quem, o quê, quando, onde e por quê, e deixe uma ponta solta para os aventureiros.</p><p>Testemunhas juram ter visto tudo. Ninguém quis dar o nome.</p>",
+      "corpo": "<p>Clique duas vezes para escrever. Este é um texto de exemplo para mostrar como a coluna vai ficar quando o jornal chegar às ruas.</p>",
+      "corpo2": "<p>Arraste a divisa entre as colunas para mudar as larguras. A coluna vizinha se ajusta sozinha.</p>",
+      "corpo3": "<p>Selecione a coluna e use o painel à direita para adicionar, remover ou igualar colunas.</p>",
+      "legenda": "Legenda da imagem",
+      "secao": "<h2>Nome da seção</h2>",
+      "citacao": "<p><i>“Uma frase forte de alguém que estava lá.”</i></p>",
+      "anuncio": "<h2>Seu anúncio aqui</h2><p>Poções, montarias e serviços discretos. Fale com o balcão.</p>",
+      "classificados": "<h1>Classificados</h1>",
+      "classificado1": "<h3>Vende-se</h3><p>Espada longa, um só dono, quase sem manchas.</p>",
+      "classificado2": "<h3>Procura-se</h3><p>Grupo corajoso para trabalho no porão. Paga-se bem.</p>",
+      "classificado3": "<h3>Perdeu-se</h3><p>Gato preto, atende por Senhor. Não olhe nos olhos.</p>",
+      "procurado": "<h1>Procurado</h1>",
+      "vivoOuMorto": "<p>Vivo ou morto</p>",
+      "nomeProcurado": "<h2>Nome do procurado</h2>",
+      "crimes": "<p>Descreva os crimes e onde foi visto pela última vez.</p>",
+      "recompensa": "<h2>Recompensa: 1.000</h2>"
+    },
+    "Estado": {
+      "Publicado": "Publicado",
+      "Rascunho": "Rascunho",
+      "Programado": "Sai em {quando}"
+    },
+    "Publicar": {
+      "Botao": "Publicar",
+      "Titulo": "Publicar {nome}",
+      "Agora": "Publicar agora",
+      "Chat": "Anunciar no chat",
+      "Abrir": "Abrir o jornal na tela dos jogadores",
+      "Recolher": "Recolher",
+      "Mostrar": "Mostrar aos jogadores",
+      "Saiu": "{nome} foi publicado.",
+      "Programado": "Publicação programada para {quando}."
+    },
+    "Agenda": {
+      "Elemento": "Quando aparece",
+      "Sempre": "Sempre visível",
+      "Mundo": "No tempo do jogo, daqui a:",
+      "Real": "Em data e hora reais:",
+      "Dias": "dias",
+      "Horas": "horas",
+      "Minutos": "minutos",
+      "HoraAtual": "Agora no mundo: {hora}",
+      "Invalida": "Escolha uma data e hora válidas."
+    },
+    "Chat": {
+      "Grito": "Extra! Extra!",
+      "Ler": "Ler o jornal"
+    },
+    "Leitor": {
+      "Anterior": "Página anterior",
+      "Proxima": "Próxima página",
+      "Secoes": "Seções"
+    },
+    "Zoom": {
+      "Menos": "Diminuir zoom",
+      "Mais": "Aumentar zoom",
+      "Largura": "Ajustar à largura"
+    },
+    "Editor": {
+      "Titulo": "Editar {nome}",
+      "PorSalvar": "Mudanças por salvar",
+      "Salvo": "Tudo salvo",
+      "NaoSalvo": "O jornal tem mudanças por salvar.",
+      "Descartar": "Descartar mudanças",
+      "FalhaAoSalvar": "Não foi possível salvar o jornal. As mudanças continuam no editor.",
+      "MudouFora": "{nome} foi alterado por outra pessoa. Se você salvar, a sua versão substitui a dela.",
+      "Desfazer": "Desfazer (Ctrl+Z)",
+      "Refazer": "Refazer (Ctrl+Shift+Z)",
+      "Ima": "Encaixar nas margens e nos outros elementos (Alt suspende)",
+      "Previa": "Prévia",
+      "EmPrevia": "Prévia: assim os jogadores veem a página agora.",
+      "DicaTexto": "Clique num elemento para selecionar. Clique duas vezes num texto para escrever."
+    },
+    "Ferramenta": {
+      "selecionar": "Selecionar",
+      "texto": "Texto",
+      "colunas": "Colunas",
+      "nColunas": "{n} colunas",
+      "imagem": "Imagem",
+      "formas": "Formas",
+      "cabecalho": "Cabeçalho",
+      "manchete": "Manchete",
+      "noticia": "Notícia",
+      "secao": "Seção",
+      "citacao": "Citação",
+      "anuncio": "Anúncio"
+    },
+    "Tipo": {
+      "texto": "Texto",
+      "imagem": "Imagem",
+      "forma": "Forma",
+      "cabecalho": "Cabeçalho"
+    },
+    "Painel": {
+      "Jornal": "Jornal",
+      "Aparencia": "Aparência",
+      "Pagina": "Página",
+      "Dica": "Selecione um elemento da página para ver as opções dele. Escolha uma ferramenta à esquerda e arraste na página para criar outro.",
+      "Varios": "{n} elementos",
+      "Texto": "Disposição do texto",
+      "Colunas": "Colunas da página",
+      "Imagem": "Enquadramento",
+      "Filtros": "Filtros",
+      "Forma": "Desenho",
+      "Cabecalho": "Conteúdo",
+      "Caixa": "Caixa e borda",
+      "Posicao": "Posição",
+      "Comportamento": "Link e hora"
+    },
+    "Campo": {
+      "FonteDoTema": "Fonte do tema",
+      "CorPadrao": "Voltar à cor padrão",
+      "papel": "Papel",
+      "tinta": "Tinta",
+      "destaque": "Destaque",
+      "textura": "Textura",
+      "secao": "Seção",
+      "secaoExemplo": "Ex.: Esportes",
+      "bloqueado": "Bloquear",
+      "x": "X",
+      "y": "Y",
+      "w": "Largura",
+      "h": "Altura",
+      "rot": "Giro",
+      "opacidade": "Opacidade",
+      "sombra": "Sombra",
+      "link": "Link",
+      "agenda": "Aparece",
+      "fundo": "Fundo",
+      "bordaCor": "Cor da borda",
+      "bordaLargura": "Borda",
+      "bordaEstilo": "Estilo",
+      "raio": "Cantos",
+      "recuo": "Margem interna",
+      "entrelinha": "Entrelinha",
+      "vertical": "Vertical",
+      "colunas": "Colunas no texto",
+      "vao": "Vão",
+      "fio": "Fio entre elas",
+      "capitular": "Capitular",
+      "ajuste": "Encaixe",
+      "px": "Foco horizontal",
+      "py": "Foco vertical",
+      "zoom": "Ampliação",
+      "recorte": "Recorte",
+      "espelhar": "Espelhar",
+      "fundir": "Imprimir no papel",
+      "intensidade": "Intensidade",
+      "brilho": "Brilho",
+      "contraste": "Contraste",
+      "saturacao": "Saturação",
+      "inverter": "Negativo",
+      "forma": "Forma",
+      "tracoCor": "Cor do traço",
+      "traco": "Espessura",
+      "tracoEstilo": "Traço",
+      "mostrarLema": "Mostrar lema",
+      "mostrarFaixa": "Edição e data"
+    },
+    "Traco": {
+      "solid": "Contínuo",
+      "double": "Duplo",
+      "dashed": "Tracejado",
+      "dotted": "Pontilhado"
+    },
+    "Lado": {
+      "Topo": "Topo",
+      "Direita": "Direita",
+      "Base": "Base",
+      "Esquerda": "Esquerda"
+    },
+    "Alinhar": {
+      "esquerda": "Alinhar à esquerda",
+      "centro": "Centralizar na horizontal",
+      "direita": "Alinhar à direita",
+      "topo": "Alinhar ao topo",
+      "meio": "Centralizar na vertical",
+      "base": "Alinhar à base"
+    },
+    "Ordem": {
+      "Frente": "Trazer para a frente",
+      "Subir": "Subir uma camada",
+      "Descer": "Descer uma camada",
+      "Fundo": "Enviar para o fundo"
+    },
+    "Texto": {
+      "AjustarAltura": "Ajustar altura ao texto"
+    },
+    "Colunas": {
+      "Dica": "Conjunto de {n} colunas. Arraste a divisa entre elas: uma cresce e a outra encolhe.",
+      "Divisa": "Arraste para mudar as larguras",
+      "Juntar": "Juntar em colunas",
+      "Adicionar": "Coluna",
+      "Remover": "Remover coluna",
+      "Igualar": "Igualar",
+      "Separar": "Separar"
+    },
+    "Imagem": {
+      "Escolher": "Clique duas vezes para escolher",
+      "Trocar": "Escolher imagem",
+      "Legenda": "Escreva uma legenda",
+      "Original": "Voltar ao original",
+      "SemFiltro": "O site desta imagem não permite filtros artísticos. Copie a imagem para o Foundry.",
+      "FalhaEnvio": "Não foi possível enviar a imagem."
+    },
+    "Ajuste": {
+      "cover": "Preencher (corta)",
+      "contain": "Mostrar inteira",
+      "fill": "Esticar"
+    },
+    "Filtro": {
+      "nenhum": "Original",
+      "cinza": "Escala de cinza",
+      "pb": "Preto e branco",
+      "sepia": "Sépia",
+      "lapis": "Lápis",
+      "nanquim": "Nanquim",
+      "gravura": "Gravura",
+      "reticula": "Retícula",
+      "pintura": "Pintura",
+      "poster": "Pôster"
+    },
+    "Forma": {
+      "retangulo": "Retângulo",
+      "elipse": "Elipse",
+      "triangulo": "Triângulo",
+      "losango": "Losango",
+      "hexagono": "Hexágono",
+      "estrela": "Estrela",
+      "explosao": "Explosão",
+      "seta": "Seta",
+      "linha": "Linha"
+    },
+    "Formatacao": {
+      "Estilo": "Estilo",
+      "p": "Parágrafo",
+      "h1": "Manchete",
+      "h2": "Título",
+      "h3": "Intertítulo",
+      "h4": "Linha fina",
+      "blockquote": "Citação",
+      "Fonte": "Fonte",
+      "Tamanho": "Tamanho em pixels",
+      "Cor": "Cor do texto",
+      "Realce": "Realce",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "underline": "Sublinhado",
+      "strikeThrough": "Riscado",
+      "justifyLeft": "Alinhar à esquerda",
+      "justifyCenter": "Centralizar",
+      "justifyRight": "Alinhar à direita",
+      "justifyFull": "Justificar",
+      "lista": "Lista",
+      "listaNumerada": "Lista numerada",
+      "fio": "Fio horizontal",
+      "link": "Link (Ctrl+K)",
+      "limpar": "Limpar formatação"
+    },
+    "Link": {
+      "Editar": "Link",
+      "Destino": "Destino",
+      "Dica": "Um site, o UUID de um documento do Foundry ou “pagina:2” para ir a outra página. Deixe vazio para remover. Você também pode arrastar atores, itens, cenas e diários da barra lateral para o texto ou a imagem.",
+      "Invalido": "Esse destino de link não é válido.",
+      "NaoEncontrado": "O destino do link não existe ou não está disponível para você.",
+      "Ligado": "Link para {nome} adicionado."
+    },
+    "Pagina": {
+      "Numero": "Página {n}",
+      "Nova": "Página",
+      "Antes": "Mover página para antes",
+      "Depois": "Mover página para depois",
+      "Duplicar": "Duplicar página",
+      "Excluir": "Excluir página",
+      "Confirmar": "Excluir a página {n} e tudo o que há nela?"
+    }
+  }
+}

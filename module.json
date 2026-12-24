@@ -1,0 +1,20 @@
+{
+  "id": "extra-extra",
+  "title": "Extra! Extra!",
+  "description": "Crie jornais para o seu mundo: um editor visual em que a página já aparece como será publicada, com colunas redimensionáveis, imagens com filtros artísticos, formas, links e publicação programada pelo tempo do jogo.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Paulo Lima" }],
+  "url": "https://github.com/prmlimajr/extra-extra",
+  "manifest": "https://github.com/prmlimajr/extra-extra/releases/latest/download/module.json",
+  "download": "https://github.com/prmlimajr/extra-extra/releases/download/0.1.0/module.zip",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/main.css"],
+  "languages": [
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ]
+}
