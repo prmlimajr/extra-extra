@@ -17,12 +17,13 @@ export const nomeDoDocumento = (j) => [j.nome || L("SemNome"), j.edicao].filter(
 const textoModelo = (chave) => L(`Modelo.${chave}`);
 export const paginaPronta = (modelo, jornal, secao = "") => novaPagina(secao, montarModelo(modelo, jornal, textoModelo));
 
-async function criarDocumento(jornal, folder = null) {
+/** `origem` identifica o jornal que veio de outro mundo (ver arquivo.js). */
+export async function criarDocumento(jornal, folder = null, origem = "") {
 	return getDocumentClass("JournalEntry").create({
 		name: nomeDoDocumento(jornal),
 		folder,
 		ownership: { default: NIVEL().NONE },
-		flags: { core: { sheetClass: FOLHA }, [MODULE_ID]: { jornal, estado: normalizarEstado() } }
+		flags: { core: { sheetClass: FOLHA }, [MODULE_ID]: { jornal, estado: normalizarEstado(), ...(origem && { origem }) } }
 	});
 }
 

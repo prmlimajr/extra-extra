@@ -3,6 +3,7 @@ import { L, el, botao } from "./modulo.js";
 import { desenharPagina, acomodar } from "./pagina.js";
 import { jornais, lerJornal, lerEstado, descreverAgenda, pedirJornalNovo, pedirPublicacao, recolher, novaEdicao, confirmar } from "./jornais.js";
 import { Editor } from "./editor.js";
+import { exportarDocumento, importarJornal } from "./arquivo.js";
 
 const LARGURA_CAPA = 210;
 
@@ -29,6 +30,11 @@ export class Banca extends foundry.applications.api.ApplicationV2 {
 
 	async #novo() {
 		const doc = await pedirJornalNovo();
+		if (doc) Editor.abrir(doc);
+	}
+
+	async #importar() {
+		const doc = await importarJornal();
 		if (doc) Editor.abrir(doc);
 	}
 
@@ -61,6 +67,7 @@ export class Banca extends foundry.applications.api.ApplicationV2 {
 							? botao({ icone: "fa-eye-slash", dica: L("Publicar.Recolher"), acao: () => recolher(doc) })
 							: botao({ icone: "fa-bullhorn", dica: L("Publicar.Botao"), acao: () => pedirPublicacao(doc) })),
 					mestre && botao({ icone: "fa-copy", dica: L("Banca.NovaEdicao"), acao: async () => Editor.abrir(await novaEdicao(doc)) }),
+					botao({ icone: "fa-file-export", dica: L("Arquivo.Exportar"), acao: () => exportarDocumento(doc) }),
 					botao({ icone: "fa-trash", dica: L("Excluir"), classe: "perigo", acao: async () => (await confirmar(L("Excluir"), L("Banca.Confirmar", { nome: doc.name }))) && doc.delete() })
 				)
 		);
@@ -75,7 +82,13 @@ export class Banca extends foundry.applications.api.ApplicationV2 {
 				"header",
 				{ class: "ee-hero" },
 				el("div", {}, el("p", {}, L("Banca.Sobretitulo")), el("h1", {}, "Extra! Extra!")),
-				game.user.isGM && botao({ icone: "fa-plus", texto: L("Banca.Novo"), classe: "principal", acao: () => this.#novo() })
+				game.user.isGM &&
+					el(
+						"div",
+						{ class: "ee-botoes" },
+						botao({ icone: "fa-file-import", texto: L("Arquivo.Importar"), acao: () => this.#importar() }),
+						botao({ icone: "fa-plus", texto: L("Banca.Novo"), classe: "principal", acao: () => this.#novo() })
+					)
 			),
 			lista.length
 				? el("div", { class: "ee-estante" }, lista.map((d) => this.#cartao(d)))

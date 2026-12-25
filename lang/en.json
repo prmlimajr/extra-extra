@@ -115,6 +115,21 @@
       "Proxima": "Next page",
       "Secoes": "Sections"
     },
+    "Arquivo": {
+      "Exportar": "Export to another computer",
+      "Importar": "Import newspaper",
+      "Exportado": "Newspaper exported: {nome}. To open it on another computer, use “Import newspaper” in the newsstand.",
+      "Importado": "“{nome}” was imported.",
+      "ImagensFora": "{n} image(s) could not be found and were left out of the file.",
+      "FalhaImagens": "{n} image(s) could not be uploaded to this world. Check the file upload permission.",
+      "JaExiste": "“{nome}” already exists in this world. Updating replaces its content with the file’s and keeps its publication status.",
+      "Datas": "File exported on {arquivo}. This world’s version changed on {daqui}.",
+      "Atualizar": "Update this one",
+      "Copiar": "Create a copy",
+      "Invalido": "This file is not a newspaper exported by Extra! Extra!",
+      "VersaoNova": "This file was created by a newer version of the module. Update the module to import it.",
+      "Falha": "The newspaper could not be imported. See the browser console (F12)."
+    },
     "Pdf": {
       "Exportar": "Export as PDF",
       "Gerando": "Creating the PDF…",

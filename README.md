@@ -37,6 +37,15 @@ Textos, imagens e formas aceitam um site, o UUID de um documento do Foundry ou `
 
 O Foundry envia os diários a todos os clientes, então um jogador que mexa no console do navegador consegue ler o que ainda não saiu. É a mesma limitação dos diários comuns.
 
+## Editar em outro computador
+
+1. Na banca ou no editor, clique em **Exportar para outro computador**. O arquivo `.json` leva todas as páginas e as imagens guardadas no Foundry.
+2. No outro computador, com o módulo ativo, abra a banca e clique em **Importar jornal**. As imagens vão para `worlds/<mundo>/extra-extra`.
+
+O jornal importado entra como rascunho. Se ele já existir no mundo, dá para atualizar o que está lá ou criar uma cópia. Atualizar substitui tudo: não junta mudanças feitas nos dois lados. Links para documentos do Foundry só funcionam onde esses documentos existem, e as horas marcadas no tempo do jogo seguem o relógio de cada mundo.
+
+O arquivo contém também os elementos ainda não revelados, então não o entregue aos jogadores: para eles, use o PDF.
+
 ## Exportar como PDF
 
 O botão com o ícone de PDF, no leitor e no editor, baixa o jornal inteiro em um arquivo. Sai o que os leitores veem no momento: elementos ainda não revelados ficam fora. Links para sites e para outras páginas do jornal funcionam no PDF; links para documentos do Foundry aparecem só como texto. Cada página é uma imagem em alta resolução, então o texto não pode ser selecionado.

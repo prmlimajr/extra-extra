@@ -115,6 +115,21 @@
       "Proxima": "Próxima página",
       "Secoes": "Seções"
     },
+    "Arquivo": {
+      "Exportar": "Exportar para outro computador",
+      "Importar": "Importar jornal",
+      "Exportado": "Jornal exportado: {nome}. Para abrir em outro computador, use “Importar jornal” na banca.",
+      "Importado": "“{nome}” foi importado.",
+      "ImagensFora": "{n} imagem(ns) não foram encontradas e ficaram fora do arquivo.",
+      "FalhaImagens": "{n} imagem(ns) não puderam ser enviadas para este mundo. Verifique a permissão de envio de arquivos.",
+      "JaExiste": "“{nome}” já existe neste mundo. Atualizar substitui o conteúdo daqui pelo do arquivo e mantém a publicação como está.",
+      "Datas": "Arquivo exportado em {arquivo}. Versão daqui alterada em {daqui}.",
+      "Atualizar": "Atualizar o daqui",
+      "Copiar": "Criar uma cópia",
+      "Invalido": "Este arquivo não é um jornal exportado pelo Extra! Extra!",
+      "VersaoNova": "Este arquivo foi criado por uma versão mais nova do módulo. Atualize o módulo para importar.",
+      "Falha": "Não foi possível importar o jornal. Veja o console do navegador (F12)."
+    },
     "Pdf": {
       "Exportar": "Exportar como PDF",
       "Gerando": "Gerando o PDF…",

@@ -84,10 +84,11 @@ export function montarPdf(paginas, titulo = "") {
 
 /* ---------------- Página → imagem ---------------- */
 
+export const nomeDeArquivo = (nome) => nome.replace(/[\\/:*?"<>|\x00-\x1f]/g, "-").trim() || "jornal";
 const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 /** Busca arquivos e devolve data URLs, uma vez cada. */
-function buscador() {
+export function buscador() {
 	const guardados = new Map();
 	return (url) => {
 		if (url.startsWith("data:")) return Promise.resolve(url);
@@ -295,7 +296,7 @@ export async function exportarPdf(jornal, documento, nome) {
 			paginas.push({ ...(await fotografar(pagina, jornal, buscar, faltas)), largura: jornal.largura, altura: jornal.altura, links });
 			aviso?.update?.({ pct: (i + 1) / (total + 1) });
 		}
-		const arquivo = `${nome.replace(/[\\/:*?"<>|\x00-\x1f]/g, "-").trim() || "jornal"}.pdf`;
+		const arquivo = `${nomeDeArquivo(nome)}.pdf`;
 		foundry.utils.saveDataToFile(montarPdf(paginas, nome), "application/pdf", arquivo);
 		aviso?.update?.({ pct: 1, message: L("Pdf.Pronto", { nome: arquivo }) });
 		if (faltas.size) ui.notifications.warn(L("Pdf.ImagensFora", { n: faltas.size }));
