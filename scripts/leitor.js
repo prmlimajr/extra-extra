@@ -4,6 +4,7 @@ import { desenharPagina, acomodar, assinatura } from "./pagina.js";
 import { ehJornal, lerJornal, lerEstado, pedirPublicacao, recolher, descreverAgenda } from "./jornais.js";
 import { abrirLink } from "./texto.js";
 import { Editor } from "./editor.js";
+import { exportarPdf } from "./pdf.js";
 
 const { DocumentSheetV2 } = foundry.applications.api;
 
@@ -59,6 +60,7 @@ export class Leitor extends DocumentSheetV2 {
 				botao({ icone: "fa-magnifying-glass-minus", dica: L("Zoom.Menos"), acao: () => this.#ampliar(1 / 1.2) }),
 				botao({ icone: "fa-arrows-left-right-to-line", dica: L("Zoom.Largura"), acao: () => this.#ampliar(null) }),
 				botao({ icone: "fa-magnifying-glass-plus", dica: L("Zoom.Mais"), acao: () => this.#ampliar(1.2) }),
+				botao({ icone: "fa-file-pdf", dica: L("Pdf.Exportar"), acao: () => exportarPdf(lerJornal(this.document), this.document, this.document.name) }),
 				dono && botao({ icone: "fa-pen-nib", texto: L("Editar"), acao: () => Editor.abrir(this.document, this.indice) }),
 				// publicar muda a permissão do diário, o que só o mestre pode fazer
 				game.user.isGM &&

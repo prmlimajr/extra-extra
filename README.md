@@ -37,6 +37,10 @@ Textos, imagens e formas aceitam um site, o UUID de um documento do Foundry ou `
 
 O Foundry envia os diários a todos os clientes, então um jogador que mexa no console do navegador consegue ler o que ainda não saiu. É a mesma limitação dos diários comuns.
 
+## Exportar como PDF
+
+O botão com o ícone de PDF, no leitor e no editor, baixa o jornal inteiro em um arquivo. Sai o que os leitores veem no momento: elementos ainda não revelados ficam fora. Links para sites e para outras páginas do jornal funcionam no PDF; links para documentos do Foundry aparecem só como texto. Cada página é uma imagem em alta resolução, então o texto não pode ser selecionado.
+
 ## Macros
 
 ```js

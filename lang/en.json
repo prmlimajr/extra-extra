@@ -115,6 +115,13 @@
       "Proxima": "Next page",
       "Secoes": "Sections"
     },
+    "Pdf": {
+      "Exportar": "Export as PDF",
+      "Gerando": "Creating the PDF…",
+      "Pronto": "PDF ready: {nome}",
+      "ImagensFora": "{n} image(s) from another site or unavailable were left out of the PDF. To include them, upload the files to Foundry.",
+      "Falha": "The PDF could not be created. See the browser console (F12)."
+    },
     "Zoom": {
       "Menos": "Zoom out",
       "Mais": "Zoom in",

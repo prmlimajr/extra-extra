@@ -115,6 +115,13 @@
       "Proxima": "Próxima página",
       "Secoes": "Seções"
     },
+    "Pdf": {
+      "Exportar": "Exportar como PDF",
+      "Gerando": "Gerando o PDF…",
+      "Pronto": "PDF pronto: {nome}",
+      "ImagensFora": "{n} imagem(ns) de outro site ou indisponíveis ficaram fora do PDF. Para incluí-las, envie os arquivos para o Foundry.",
+      "Falha": "Não foi possível gerar o PDF. Veja o console do navegador (F12)."
+    },
     "Zoom": {
       "Menos": "Diminuir zoom",
       "Mais": "Aumentar zoom",

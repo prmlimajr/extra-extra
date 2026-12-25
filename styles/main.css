@@ -194,6 +194,10 @@
 .ee-com-link:hover { filter: brightness(1.06); }
 .ee-com-link:focus-visible { outline: 3px solid var(--ee-destaque); outline-offset: 2px; }
 
+/* onde as páginas são montadas para o PDF, fora da tela */
+.ee.ee-palco { position: fixed; top: 0; left: -20000px; width: max-content; height: max-content; max-width: none; max-height: none; pointer-events: none; }
+.ee.ee-palco .window-content { flex: none; max-height: none; }
+
 /* ---------- Leitor ---------- */
 .ee-leitor .window-content { display: flex; flex-direction: column; }
 

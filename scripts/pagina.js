@@ -189,9 +189,9 @@ export function desenharElemento(e, jornal, { editor = false, documento = null }
 			no.setAttribute("role", "link");
 		}
 		// a troca espera o nó entrar na janela
-		setTimeout(() => {
-			for (const t of no.querySelectorAll(".ee-rico")) enriquecer(t, documento).catch((erro) => console.error("extra-extra | links", erro));
-		});
+		no.pronto = new Promise((ok) => setTimeout(ok)).then(() =>
+			Promise.all([...no.querySelectorAll(".ee-rico")].map((t) => enriquecer(t, documento).catch((erro) => console.error("extra-extra | links", erro))))
+		);
 	}
 	return no;
 }
@@ -216,6 +216,8 @@ export function desenharPagina(jornal, indice, opcoes = {}) {
 	for (const e of jornal.paginas[indice]?.elementos ?? []) {
 		if (opcoes.editor || venceu(e.agenda, agora())) no.append(desenharElemento(e, jornal, opcoes));
 	}
+	// quando os links dos textos terminarem de ser montados
+	no.pronta = Promise.all([...no.children].map((n) => n.pronto));
 	return no;
 }
 

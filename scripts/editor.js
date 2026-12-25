@@ -10,7 +10,8 @@ import {
 import { desenharPagina, desenharElemento, desenharForma, posicionar, acomodar } from "./pagina.js";
 import { limparHtml, formatar, formatarTamanho, formatarLink } from "./texto.js";
 import { ARTISTICOS } from "./filtros.js";
-import { lerJornal, lerEstado, salvarJornal, paginaPronta, pedirPublicacao, dialogo, confirmar } from "./jornais.js";
+import { lerJornal, lerEstado, salvarJornal, paginaPronta, pedirPublicacao, dialogo, confirmar, nomeDoDocumento } from "./jornais.js";
+import { exportarPdf } from "./pdf.js";
 import { desenharInspetor, listaDeFontes, campoCor } from "./inspetor.js";
 
 const { ApplicationV2, DialogV2 } = foundry.applications.api;
@@ -352,10 +353,17 @@ export class Editor extends ApplicationV2 {
 			botao({ icone: "fa-magnifying-glass-minus", dica: L("Zoom.Menos"), acao: () => this.#ampliar(1 / 1.2) }),
 			botao({ icone: "fa-arrows-left-right-to-line", dica: L("Zoom.Largura"), acao: () => this.#ampliar(null) }),
 			botao({ icone: "fa-magnifying-glass-plus", dica: L("Zoom.Mais"), acao: () => this.#ampliar(1.2) }),
+			botao({ icone: "fa-file-pdf", dica: L("Pdf.Exportar"), acao: () => this.#exportar() }),
 			...(game.user.isGM && !estado.publicado
 				? [botao({ icone: "fa-bullhorn", texto: L("Publicar.Botao"), acao: async () => (!this.sujo || (await this.salvar())) && pedirPublicacao(this.documento) })]
 				: [el("span", { class: "ee-situacao publicado" }, estado.publicado ? L("Estado.Publicado") : "")])
 		);
+	}
+
+	/** Exporta o que está no editor, mesmo o que ainda não foi salvo. */
+	#exportar() {
+		this.terminarEdicao();
+		return exportarPdf(copiar(this.jornal), this.documento, nomeDoDocumento(this.jornal));
 	}
 
 	#alternarPrevia() {
